@@ -32,7 +32,7 @@ _enable_quick_gui=${SYNCTHING_TRAY_ENABLE_QUICK_GUI_STATIC_COMPAT:-1}
 _reponame=syncthingtray
 pkgname=static-compat-syncthingtray
 _name=${pkgname#static-compat-}
-pkgver=2.1.9
+pkgver=2.1.10
 [[ $BUILD_BEFORE_TAGGING ]] && _pkgver=branch=master || _pkgver=tag=v$pkgver
 pkgrel=1
 arch=('i686' 'x86_64' 'armv6h' 'armv7h' 'aarch64')
@@ -46,7 +46,7 @@ depends=('static-compat-c++utilities' 'static-compat-qtutilities' 'static-compat
 [[ $_js_provider == qml || $_enable_quick_gui ]] && depends+=('static-compat-qt6-declarative')
 [[ $_enable_kio_plugin ]] && optdepends+=('static-compat-kio: KIO plugin for Syncthing actions in Dolphin')
 [[ $_enable_plasmoid ]] && optdepends+=('static-compat-plasma-workspace: Plasmoid for Plasma 6 desktop')
-makedepends=('static-compat-cmake' 'ninja' 'static-compat-qt6-tools' 'static-compat-qt6-translations' 'qtutilities-git' 'breeze-icons' 'clang' 'git')
+makedepends=('static-compat-cmake' 'ninja' 'static-compat-qt6-tools' 'static-compat-qt6-translations' 'static-compat-vulkan-headers' 'qtutilities-git' 'breeze-icons' 'clang' 'git')
 [[ $_enable_libsyncthing ]] && makedepends+=('go')
 checkdepends=('static-compat-cppunit' 'syncthing' 'iproute2')
 [[ $_enable_kio_plugin ]] && makedepends+=('static-compat-kio')

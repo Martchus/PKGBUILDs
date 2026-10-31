@@ -22,9 +22,9 @@ pkgname=mingw-w64-syncthingtray-qt6
 _reponame=syncthingtray
 _name=${pkgname#mingw-w64-}
 _name=${_name%-qt6*}
-pkgver=2.1.9
+pkgver=2.1.10
 [[ $BUILD_BEFORE_TAGGING ]] && _pkgver=branch=master || _pkgver=tag=v$pkgver
-pkgrel=2
+pkgrel=1
 arch=('any')
 pkgdesc='Tray application for Syncthing (mingw-w64)'
 license=(GPL-2.0-or-later)
@@ -35,7 +35,7 @@ depends=('mingw-w64-crt' 'mingw-w64-qt6-svg' 'mingw-w64-c++utilities' 'mingw-w64
 [[ $_webview_provider == webengine ]] && depends+=('mingw-w64-qt6-webengine')
 [[ $_js_provider == script ]] && depends+=('mingw-w64-qt6-script')
 [[ $_js_provider == qml || $_enable_quick_gui ]] && depends+=('mingw-w64-qt6-declarative' 'qt6-declarative')
-makedepends=('mingw-w64-gcc' 'mingw-w64-cmake' 'mingw-w64-qt6-tools' 'qt6-tools' 'qtutilities-git' 'clang' 'ffmpeg' 'ninja' 'git')
+makedepends=('mingw-w64-gcc' 'mingw-w64-cmake' 'mingw-w64-qt6-tools' 'mingw-w64-vulkan-headers' 'qt6-tools' 'qtutilities-git' 'clang' 'ffmpeg' 'ninja' 'git')
 url=https://github.com/Martchus/${_reponame}
 _github_url=git+https://github.com/Martchus
 _git_url=${MARTCHUS_GIT_URL_PREFIX:-$_github_url}

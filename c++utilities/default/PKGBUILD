@@ -1,7 +1,7 @@
 pkgbase=c++utilities
 pkgname=("${pkgbase}" "${pkgbase}-doc")
 _reponame=cpp-utilities
-pkgver=5.37.0
+pkgver=5.38.0
 pkgrel=1
 pkgdesc='Common C++ classes and routines such as argument parser, IO and conversion utilities'
 arch=('x86_64')
@@ -22,7 +22,7 @@ checkdepends=(
     'cppunit'
 )
 source=("${pkgbase}-${pkgver}.tar.gz::https://github.com/Martchus/${_reponame}/archive/v${pkgver}.tar.gz")
-sha256sums=('9e212e8c873b2de410bb9e23a7fcf65ddbae3ba5484cd52992ed66eefa30e608')
+sha256sums=('3d3aac45e9cdc4c98a3e2b260e1aa9e479c4f4287f4e4d579490d7905916df78')
 
 build() {
     local cmake_options=(

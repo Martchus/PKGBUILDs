@@ -5,7 +5,7 @@
 
 _arch=aarch64
 pkgname=android-$_arch-syncthingtray
-pkgver=2.1.9
+pkgver=2.1.10
 if [[ $BUILD_BEFORE_TAGGING ]]; then
   _pkgver_stt=branch=master
   _pkgver_cpputilities=branch=master
@@ -22,7 +22,7 @@ fi
 _pkgver_forkawesome=1.2.0
 _reponame=syncthingtray
 _reponame_forkawesome=Fork-Awesome-$_pkgver_forkawesome
-pkgrel=2
+pkgrel=1
 arch=('any')
 pkgdesc="Tray application for Syncthing (Android, $_arch)"
 license=(GPL-2.0-or-later)

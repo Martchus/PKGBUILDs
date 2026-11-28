@@ -7,7 +7,7 @@
 pkgname=static-compat-brotli
 _pkgname=brotli
 pkgver=1.2.1
-pkgrel=1
+pkgrel=2
 pkgdesc='Generic-purpose lossless compression algorithm'
 url='https://github.com/google/brotli'
 arch=('x86_64')
@@ -43,5 +43,5 @@ package() {
   cd ${_pkgname}
   DESTDIR="$pkgdir" cmake --install build
   find "$pkgdir/$static_compat_prefix" -iname '*.so*' -delete
-  install -Dm 644 LICENSE -t "$pkgdir/usr/share/licenses/$_pkgname"
+  install -Dm 644 LICENSE -t "$pkgdir/usr/share/licenses/$pkgname"
 }

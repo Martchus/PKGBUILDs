@@ -1,5 +1,5 @@
 pkgname=dms
-pkgver=1.8.0
+pkgver=1.9.0
 pkgrel=1
 pkgdesc="UPnP DLNA Digital Media Server"
 arch=(x86_64)
@@ -12,7 +12,7 @@ source=(
   "dms::git+https://github.com/anacrolix/dms.git#tag=v$pkgver"
   "dms.service"
 )
-sha256sums=('d3310fd2ab61b0344c52fba0978eee4e54aa6daf7111339ce0df99ff1b561e49'
+sha256sums=('fed129dcc84164abe990d39b06ed8fdba0db82acb0b197f7c3854214d28b6a3c'
             '31aabcd31ac2cf13673c3e7b7b460cba8bced0584d6404cd8db566ddc9ae97ab')
 
 prepare() {

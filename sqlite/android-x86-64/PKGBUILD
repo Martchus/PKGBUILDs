@@ -8,7 +8,7 @@ pkgname=android-${_android_arch}-sqlite
 # pkgbase=android-${_android_arch}-sqlite
 # pkgname=("android-${_android_arch}-sqlite")
 # pkgname+=("android-${_android_arch}-sqlite-tcl")
-pkgver=3.54.1
+pkgver=3.55.0
 _srcver=$(echo "$pkgver" | awk -F. '{ printf "%d%02d%02d00", $1, $2, $3 }')
 pkgrel=1
 epoch=1
@@ -24,7 +24,7 @@ makedepends=('android-configure'
 #makedepends+=("android-${_android_arch}-tcl")
 options=(!strip !buildflags staticlibs !emptydirs)
 source=("https://www.sqlite.org/2026/sqlite-src-${_srcver}.zip")
-sha256sums=('387e7f6cad4797b17848c07d453dc6606917bb356a6cfe5a3abafd38c240c71b')
+sha256sums=('253298b330bb5c78035db3334610b7aad3f03f92f6079a667ab22d58e3c91a8f')
 
 build() {
     cd "${srcdir}/sqlite-src-${_srcver}"

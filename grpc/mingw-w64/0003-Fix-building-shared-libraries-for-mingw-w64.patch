@@ -1,4 +1,4 @@
-From 397cd289b792cdd4ab49e09038efdb685c676a2e Mon Sep 17 00:00:00 2001
+From 21b1dde8be506f5188e62ae6cf75bcf6748dbecd Mon Sep 17 00:00:00 2001
 From: Martchus <martchus@gmx.net>
 Date: Sat, 19 Sep 2026 01:43:04 +0200
 Subject: [PATCH 3/3] Fix building shared libraries for mingw-w64
@@ -8,10 +8,10 @@ Subject: [PATCH 3/3] Fix building shared libraries for mingw-w64
  1 file changed, 48 insertions(+), 35 deletions(-)
 
 diff --git a/CMakeLists.txt b/CMakeLists.txt
-index 046e2e6ab6..235e8aaf81 100644
+index 313d16ee8c..71aaba0809 100644
 --- a/CMakeLists.txt
 +++ b/CMakeLists.txt
-@@ -2132,10 +2132,7 @@ set_target_properties(gpr PROPERTIES
+@@ -2158,10 +2158,7 @@ set_target_properties(gpr PROPERTIES
    SOVERSION ${gRPC_CORE_SOVERSION}
  )
  
@@ -23,7 +23,7 @@ index 046e2e6ab6..235e8aaf81 100644
    if(BUILD_SHARED_LIBS)
      target_compile_definitions(gpr
      PRIVATE
-@@ -2144,10 +2141,15 @@ if(WIN32 AND MSVC)
+@@ -2170,10 +2167,15 @@ if(WIN32 AND MSVC)
        "GPR_DLL_IMPORTS"
      )
    endif()
@@ -42,7 +42,7 @@ index 046e2e6ab6..235e8aaf81 100644
    endif()
  endif()
  
-@@ -3171,10 +3173,7 @@ set_target_properties(grpc PROPERTIES
+@@ -3202,10 +3204,7 @@ set_target_properties(grpc PROPERTIES
    SOVERSION ${gRPC_CORE_SOVERSION}
  )
  
@@ -54,7 +54,7 @@ index 046e2e6ab6..235e8aaf81 100644
    if(BUILD_SHARED_LIBS)
      target_compile_definitions(grpc
      PRIVATE
-@@ -3184,10 +3183,15 @@ if(WIN32 AND MSVC)
+@@ -3215,10 +3214,15 @@ if(WIN32 AND MSVC)
        "GRPC_DLL_IMPORTS"
      )
    endif()
@@ -73,7 +73,7 @@ index 046e2e6ab6..235e8aaf81 100644
    endif()
  endif()
  
-@@ -3908,10 +3912,7 @@ set_target_properties(grpc_unsecure PROPERTIES
+@@ -3947,10 +3951,7 @@ set_target_properties(grpc_unsecure PROPERTIES
    SOVERSION ${gRPC_CORE_SOVERSION}
  )
  
@@ -85,7 +85,7 @@ index 046e2e6ab6..235e8aaf81 100644
    if(BUILD_SHARED_LIBS)
      target_compile_definitions(grpc_unsecure
      PRIVATE
-@@ -3921,10 +3922,15 @@ if(WIN32 AND MSVC)
+@@ -3960,10 +3961,15 @@ if(WIN32 AND MSVC)
        "GRPC_DLL_IMPORTS"
      )
    endif()
@@ -104,7 +104,7 @@ index 046e2e6ab6..235e8aaf81 100644
    endif()
  endif()
  
-@@ -3941,6 +3947,7 @@ target_include_directories(grpc_unsecure
+@@ -3981,6 +3987,7 @@ target_include_directories(grpc_unsecure
      ${_gRPC_XXHASH_INCLUDE_DIR}
      ${_gRPC_ZLIB_INCLUDE_DIR}
  )
@@ -112,7 +112,7 @@ index 046e2e6ab6..235e8aaf81 100644
  target_link_libraries(grpc_unsecure
    ${_gRPC_ALLTARGETS_LIBRARIES}
    upb_textformat_lib
-@@ -3964,6 +3971,8 @@ target_link_libraries(grpc_unsecure
+@@ -4004,6 +4011,8 @@ target_link_libraries(grpc_unsecure
    ${_gRPC_CARES_LIBRARIES}
    gpr
    ${_gRPC_ADDRESS_SORTING_LIBRARIES}
@@ -121,7 +121,7 @@ index 046e2e6ab6..235e8aaf81 100644
  )
  if(_gRPC_PLATFORM_IOS OR _gRPC_PLATFORM_MAC)
    target_link_libraries(grpc_unsecure "-framework CoreFoundation")
-@@ -5021,10 +5030,7 @@ set_target_properties(grpc++ PROPERTIES
+@@ -5077,10 +5086,7 @@ set_target_properties(grpc++ PROPERTIES
    SOVERSION ${gRPC_CPP_SOVERSION}
  )
  
@@ -133,7 +133,7 @@ index 046e2e6ab6..235e8aaf81 100644
    if(BUILD_SHARED_LIBS)
      target_compile_definitions(grpc++
      PRIVATE
-@@ -5035,10 +5041,15 @@ if(WIN32 AND MSVC)
+@@ -5091,10 +5097,15 @@ if(WIN32 AND MSVC)
        "GRPCXX_DLL_IMPORTS"
      )
    endif()
@@ -152,7 +152,7 @@ index 046e2e6ab6..235e8aaf81 100644
    endif()
  endif()
  
-@@ -5771,10 +5782,7 @@ set_target_properties(grpc++_unsecure PROPERTIES
+@@ -5834,10 +5845,7 @@ set_target_properties(grpc++_unsecure PROPERTIES
    SOVERSION ${gRPC_CPP_SOVERSION}
  )
  
@@ -164,7 +164,7 @@ index 046e2e6ab6..235e8aaf81 100644
    if(BUILD_SHARED_LIBS)
      target_compile_definitions(grpc++_unsecure
      PRIVATE
-@@ -5785,10 +5793,15 @@ if(WIN32 AND MSVC)
+@@ -5848,10 +5856,15 @@ if(WIN32 AND MSVC)
        "GRPCXX_DLL_IMPORTS"
      )
    endif()
@@ -184,5 +184,5 @@ index 046e2e6ab6..235e8aaf81 100644
  endif()
  
 -- 
-2.55.0
+2.56.1
 

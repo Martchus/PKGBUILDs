@@ -1,6 +1,6 @@
 pkgname=mingw-w64-protobuf
 _pkgname=protobuf
-pkgver=36.1
+pkgver=36.2
 pkgrel=1
 pkgdesc="Protocol Buffers - Google's data interchange format (mingw-w64)"
 arch=('any')
@@ -12,7 +12,7 @@ options=(!strip !buildflags staticlibs)
 source=("https://github.com/protocolbuffers/${_pkgname}/releases/download/v$pkgver/${_pkgname}-$pkgver.tar.gz"
          0002-Fix-windres-invocation.patch
          0003-Demote-error-about-buildtime-runtime-version-differe.patch)
-sha256sums=('dc74fa582f559cbd31614ddfefb4868f43c919d7184bde514bb47f90c6025eb8'
+sha256sums=('3d9642a662d10e68ebae5e53f14dcce5105684212d5078f8e0d47d1ab3ae6b64'
             '92ee16fe5fb198a345a40ded30ecce4fef0f86089545a300773b64bcc91eb9c2'
             'a5183b4028eb063e0f1d689b1197e45305368df74a2ea018dbea63b4ef925fae')
 

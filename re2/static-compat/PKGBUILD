@@ -2,7 +2,7 @@ _pkgname=re2
 pkgname=static-compat-$_pkgname
 pkgrel=3
 epoch=1
-pkgver=2025.11.05
+pkgver=2026.12.08
 pkgdesc="Fast, safe, thread-friendly regular expression engine"
 arch=('x86_64')
 url="https://github.com/google/re2"
@@ -11,7 +11,7 @@ depends=('static-compat-abseil-cpp')
 checkdepends=('static-compat-gtest')
 makedepends=('static-compat-cmake' 'git')
 source=("$_pkgname::git+https://github.com/google/re2.git#tag=${pkgver//./-}")
-sha256sums=('13cb4ba61567d496fc8ed0bc31369e81bbe9ef34ce8c7dffe5219093a576e385')
+sha256sums=('b3770e210f7fa887e7d5c997990dab0ea27243ddea99aaf908ea8659dbf9114e')
 
 build() {
   source static-compat-environment

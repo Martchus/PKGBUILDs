@@ -1,4 +1,4 @@
-From c08e38c20de181b3011c1bcb83791c1ceb4fe2bf Mon Sep 17 00:00:00 2001
+From 16b0a1cb9939e08a641febef7b3689279989e2c6 Mon Sep 17 00:00:00 2001
 From: Martchus <martchus@gmx.net>
 Date: Sat, 19 Sep 2026 01:41:42 +0200
 Subject: [PATCH 2/3] Fix building Python module
@@ -8,13 +8,13 @@ Subject: [PATCH 2/3] Fix building Python module
  1 file changed, 8 insertions(+), 8 deletions(-)
 
 diff --git a/setup.py b/setup.py
-index 76629341fe..ef0a134025 100644
+index d5f3134572..1085422fac 100644
 --- a/setup.py
 +++ b/setup.py
-@@ -341,25 +341,25 @@ if BUILD_WITH_SYSTEM_OPENSSL:
+@@ -375,25 +375,25 @@ if BUILD_WITH_SYSTEM_OPENSSL:
+     CORE_C_FILES = filter(
          lambda x: "third_party/boringssl" not in x, CORE_C_FILES
      )
-     CORE_C_FILES = filter(lambda x: "src/boringssl" not in x, CORE_C_FILES)
 -    SSL_INCLUDE = (os.path.join("/usr", "include", "openssl"),)
 +    SSL_INCLUDE = (os.path.join(sys.prefix, "include", "openssl"),)
  
@@ -42,7 +42,7 @@ index 76629341fe..ef0a134025 100644
  
  EXTENSION_INCLUDE_DIRECTORIES = (
      (PYTHON_STEM,)
-@@ -386,6 +386,7 @@ if "win32" in sys.platform:
+@@ -421,6 +421,7 @@ if "win32" in sys.platform:
      EXTENSION_LIBRARIES += (
          "advapi32",
          "bcrypt",
@@ -50,7 +50,7 @@ index 76629341fe..ef0a134025 100644
          "dbghelp",
          "ws2_32",
      )
-@@ -402,8 +403,8 @@ if BUILD_WITH_SYSTEM_RE2:
+@@ -437,8 +438,8 @@ if BUILD_WITH_SYSTEM_RE2:
      EXTENSION_LIBRARIES += ("re2",)
  if BUILD_WITH_SYSTEM_ABSL:
      EXTENSION_LIBRARIES += tuple(
@@ -61,7 +61,7 @@ index 76629341fe..ef0a134025 100644
      )
  
  DEFINE_MACROS = (("_WIN32_WINNT", 0x600),)
-@@ -460,7 +461,6 @@ if "win32" in sys.platform:
+@@ -495,7 +496,6 @@ if "win32" in sys.platform:
      # ares_library_init compilation issue
      DEFINE_MACROS += (
          ("WIN32_LEAN_AND_MEAN", 1),
@@ -70,5 +70,5 @@ index 76629341fe..ef0a134025 100644
          ("NTDDI_VERSION", 0x06000000),
          ("NOMINMAX", 1),
 -- 
-2.55.0
+2.56.1
 

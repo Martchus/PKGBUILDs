@@ -1,8 +1,8 @@
 pkgname=mingw-w64-grpc
 _pkgname=grpc
-_protobuf_ver=36.1
-pkgver=1.84.0
-pkgrel=2
+_protobuf_ver=36.2
+pkgver=1.86.0
+pkgrel=1
 pkgdesc="High performance, open source, general RPC framework that puts mobile and HTTP/2 first (mingw-w64)"
 arch=('any')
 url='https://grpc.io'
@@ -18,13 +18,13 @@ source=(
     0001-Fix-building-shared-libraries-with-clang.patch
     0002-Fix-building-Python-module.patch
     0003-Fix-building-shared-libraries-for-mingw-w64.patch)
-sha256sums=('1c63b6bb0b846345491c00e00db11694a78a9e61f24f580252fa2e1ffbad056f'
+sha256sums=('2abb6cef23de9cb9a46f03fd7e5b344c1ab509ecf9e511a8cb141b44f4f06243'
             'SKIP'
             'SKIP'
-            '7a7baff8207a57f3fe5c233d432a09eba67bdfb55a3145839d0817cae8e807a4'
-            '5a4eda23866a8cb661426a941d58ad7dc5d5bec2e0333fb4633475193cb25ada'
-            '0911e1de0a6b399f167ff22cf5d08694f3d4a761c99ec1cd75c9bd457c4c1d5a'
-            '1a1badabb6ae147a6f217b1dfed0531d55e292be0a1b5d4354ad76696ce73f66')
+            '7e7eaf580ec77f1a392ff1ab1013c13d3b04a6716f002f697f67f3c1113f0530'
+            'b9ebd6817b8d8ea93a2f625dbcef06aef4733e6cb7bce48786fb19b97666a27c'
+            '2f5b330bc0e8695341ab17063ba790c764c59228b32550aef71dbe6ca8feb055'
+            '0557422362a5982011eba43e5dbbc9d2f97ee81c47bfdb549b2bd2fa8ab06d86')
 
 _architectures="i686-w64-mingw32 x86_64-w64-mingw32"
 
@@ -58,9 +58,6 @@ prepare() {
   patch -p1 -i ../0001-Fix-building-shared-libraries-with-clang.patch
   patch -p1 -i ../0002-Fix-building-Python-module.patch
   patch -p1 -i ../0003-Fix-building-shared-libraries-for-mingw-w64.patch
-
-  # support openssl 4
-  git cherry-pick -n fb056ab0bb3ed003febe82f069ff41514288a4f3
 }
 
 build() {
@@ -74,7 +71,7 @@ build() {
   # add STRSAFE_NO_DEPRECATE define, otherwise strsafe breaks libc++ headers
   export CXXFLAGS+=" -DSTRSAFE_NO_DEPRECATE"
 
-  export CXXFLAGS+=" -DNDEBUG -D_WIN32_WINNT=0x600 -Wno-attributes -Wno-deprecated-declarations -Wno-return-type -Wno-non-virtual-dtor"
+  export CXXFLAGS+=" -DNDEBUG -D_WIN32_WINNT=0x600 -Wno-attributes -Wno-deprecated-declarations -Wno-return-type -Wno-non-virtual-dtor -fpermissive"
 
   # Workaround for protobuf 34.0+ until https://github.com/grpc/grpc/issues/41755 has been fixed.
   if [[ "$(pacman -Q mingw-w64-protobuf | grep -Po '(?<= )[0-9.]+(?=-)')" != "$_protobuf_ver" ]]; then

@@ -1,6 +1,6 @@
 pkgname=mingw-w64-re2
 _pkgname=re2
-pkgver=2025.11.05
+pkgver=2026.12.08
 pkgrel=4
 pkgdesc="Fast, safe, thread-friendly regular expression engine (mingw-w64)"
 arch=('any')
@@ -11,7 +11,7 @@ makedepends=(mingw-w64-cmake-static git ninja)
 options=(!strip !buildflags staticlibs)
 source=("$_pkgname::git+https://github.com/google/re2.git#tag=${pkgver//./-}"
         001-fix-pkgconfig-file.patch)
-sha256sums=('13cb4ba61567d496fc8ed0bc31369e81bbe9ef34ce8c7dffe5219093a576e385'
+sha256sums=('b3770e210f7fa887e7d5c997990dab0ea27243ddea99aaf908ea8659dbf9114e'
             '97d1aedfa763b162219d71144a8806e841c5e502048ad823e8bddc7fdad3dbcf')
 _architectures="i686-w64-mingw32 x86_64-w64-mingw32"
 

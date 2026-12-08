@@ -1,8 +1,8 @@
 _pkgname=grpc
 pkgname=static-compat-$_pkgname
-pkgver=1.84.0
-_protobuf_ver=36.1
-pkgrel=2
+pkgver=1.86.0
+_protobuf_ver=36.2
+pkgrel=1
 pkgdesc="High performance, open source, general RPC framework that puts mobile and HTTP/2 first"
 arch=('x86_64')
 url='https://grpc.io'
@@ -24,10 +24,10 @@ source=(
     "${_pkgname}-grpc-proto::git+https://github.com/grpc/grpc-proto.git"
     "${_pkgname}-googletest::git+https://github.com/google/googletest.git"
     "https://github.com/protocolbuffers/protobuf/archive/v${_protobuf_ver}/protobuf-${_protobuf_ver}.tar.gz")
-sha256sums=('1c63b6bb0b846345491c00e00db11694a78a9e61f24f580252fa2e1ffbad056f'
+sha256sums=('2abb6cef23de9cb9a46f03fd7e5b344c1ab509ecf9e511a8cb141b44f4f06243'
             'SKIP'
             'SKIP'
-            '7a7baff8207a57f3fe5c233d432a09eba67bdfb55a3145839d0817cae8e807a4')
+            '7e7eaf580ec77f1a392ff1ab1013c13d3b04a6716f002f697f67f3c1113f0530')
 
 prepare() {
   source static-compat-environment
@@ -56,9 +56,6 @@ prepare() {
       -e '/^PROTOBUF_SUBMODULE_VERSION=/d' \
       tools/distrib/python/grpcio_tools/protoc_lib_deps.py
   ln -s ../../../.. tools/distrib/python/grpcio_tools/grpc_root
-
-  # support openssl 4
-  git cherry-pick -n fb056ab0bb3ed003febe82f069ff41514288a4f3
 }
 
 build() {
@@ -70,7 +67,7 @@ build() {
     echo 'error: protobuf version mismatch, please update $_protobuf_ver in the PKGBUILD' >&2
     exit 1
   fi
-  export CXXFLAGS+=" -isystem${srcdir}/protobuf-${_protobuf_ver}/src"
+  export CXXFLAGS+=" -fpermissive -isystem${srcdir}/protobuf-${_protobuf_ver}/src"
 
   static-compat-cmake -Bbuild \
     -DCMAKE_BUILD_TYPE=None \

@@ -18,6 +18,7 @@ depends=(
     'libstdc++'
 )
 makedepends=(
+    'cargo'
     'cmake'
     'git'
     'ninja'
@@ -40,6 +41,15 @@ pkgver() {
     echo "$(git -C "${_reponame}" rev-list --count HEAD).$(git -C "${_reponame}" rev-parse --short HEAD)"
 }
 
+prepare() {
+    cd "${PROJECT_DIR_NAME:-$_reponame}"
+    export RUSTUP_TOOLCHAIN=stable
+    local manifest
+    for manifest in */Cargo.toml; do
+        cargo fetch --locked --target host-tuple --manifest-path "$manifest"
+    done
+}
+
 build() {
     local cmake_options=(
         -B build
@@ -53,9 +63,18 @@ build() {
         -D CONFIGURATION_TARGET_SUFFIX:STRING='git'
         -D USE_LIBARCHIVE=ON
         -D USE_PCRE2=ON
+        -D RUST_BASED_TOOLS:BOOL=OFF
     )
     cmake "${cmake_options[@]}"
     cmake --build build --target all
+
+    cd "${PROJECT_DIR_NAME:-$_reponame}"
+    export RUSTUP_TOOLCHAIN=stable
+    export CARGO_TARGET_DIR=target
+    local manifest
+    for manifest in */Cargo.toml; do
+        cargo build --manifest-path "$manifest" --frozen --release --all-features
+    done
 }
 
 check() {
@@ -67,9 +86,23 @@ check() {
         --parallel $(nproc)
     )
     ctest "${ctest_flags[@]}"
+
+    cd "${PROJECT_DIR_NAME:-$_reponame}"
+    export RUSTUP_TOOLCHAIN=stable
+    export CARGO_TARGET_DIR=target
+    local manifest
+    for manifest in */Cargo.toml; do
+        cargo test --manifest-path "$manifest" --frozen --all-features
+    done
 }
 
 package() {
     depends+=('libarchive.so' 'libpcre2-8.so')
     DESTDIR="${pkgdir}" cmake --install build
+
+    cd "${PROJECT_DIR_NAME:-$_reponame}"
+    local manifest
+    for manifest in */Cargo.toml; do
+        install --verbose -Dm0755 -t "$pkgdir/usr/lib/$pkgname/" "target/release/${manifest%/*}"
+    done
 }

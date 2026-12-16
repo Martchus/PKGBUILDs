@@ -24,7 +24,6 @@ makedepends=(
     'cmake'
     'git'
     'ninja'
-    'perl-yaml-libyaml'
     'qt6-tools'
     'qtutilities-git'
 )

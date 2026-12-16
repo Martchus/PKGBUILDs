@@ -3,7 +3,7 @@
 
 _pkgname=xz
 pkgname=static-compat-$_pkgname
-pkgver=5.8.2
+pkgver=5.8.5
 pkgrel=1
 pkgdesc='Library and command line tools for XZ and LZMA compressed files'
 arch=('x86_64')
@@ -14,8 +14,8 @@ makedepends=('static-compat-configure' 'git' 'po4a')
 options=(!emptydirs staticlibs)
 validpgpkeys=('3690C240CE51B4670D30AD1C38EE757D69184620')  # Lasse Collin <lasse.collin@tukaani.org>
 source=("git+https://github.com/tukaani-project/xz#tag=v${pkgver}")
-sha256sums=('c340ab4c34626b505d86824f1b2365a0314791c8edcacb201b67d112c54b94c0')
-sha512sums=('328fe243e5701ac8216d21168a9e17ea9475cc08b27659c18b68230d8ddd0fffa9f831c576b08c160774fe2c4795604f82b64113e7f84db417b4bd26a4dae2c1')
+sha256sums=('b7d5dc9f000430b5ec5efcfb87bea123edf5fb19bfbf7bcb6cf3f63ea6094cfc')
+sha512sums=('2b728f2b14ce5d023935b52fcf855bafbde639832a63a1f1eb9eafcbf27293bf6d8cc743618065a51054590bffb0c114399947e251c4f1cb24773264cb459f91')
 
 prepare() {
   cd ${_pkgname}

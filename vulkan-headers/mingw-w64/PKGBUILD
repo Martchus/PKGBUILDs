@@ -3,7 +3,7 @@
 _pkgname=vulkan-headers
 pkgname=mingw-w64-${_pkgname}
 _dirname=Vulkan-Headers
-pkgver=1.4.363.0
+pkgver=1.4.370.0
 pkgrel=1
 pkgdesc='Vulkan header files (mingw-w64)'
 arch=(any)
@@ -16,7 +16,7 @@ source=(
   "git+https://github.com/KhronosGroup/Vulkan-Headers#tag=vulkan-sdk-$pkgver"
   0001-Remove-Werror.patch
 )
-b2sums=('6eeccbfe5fef9d73d0c6df5294c2d6fc908fb8a9d5c380946a4c0a431ed3eed9639ab85de0ee6d45825a4037d3df5a0780d8deda8a52df984a1992d65232769c'
+b2sums=('a66e74598dfb34f987b5452fd568ed24f349b2d57bc97a7540877a8ac552e60ddabb6ab1b6ccb8d431d17b4eb8ac09c7647da3e77b7533147a726b0e93412141'
         'f40a6ca5aa9d80b598b0d04ae9171062152ede95d663189ae2617bf86a23a6885cc8bcf2923e3b75fa1eb8f9c8403eb79a6d9b33019a10261abc6707b76f0c29')
 
 _srcdir="${_dirname}"

@@ -3,7 +3,7 @@
 
 _pkgname=fontconfig
 pkgname=static-compat-$_pkgname
-pkgver=2.17.1
+pkgver=2.18.4
 pkgrel=1
 epoch=2
 pkgdesc="Library for configuring and customizing font access"
@@ -15,7 +15,7 @@ makedepends=(static-compat-meson git autoconf-archive gperf python-lxml python-s
 checkdepends=(unzip)
 options=(!emptydirs !docs staticlibs)
 source=("git+https://gitlab.freedesktop.org/fontconfig/fontconfig.git?signed#tag=$pkgver")
-b2sums=('2fbcf5b9df5d1d9c7ce2a02c7fe5d28631b2ad6ba56905b159dfd8a57224d10cb75e89ca4a1d5c9c07dc09949b384ced4e7fd6c8790aa196a2744ba8ca59c293')
+b2sums=('64649736bf97d4bf936bf685d5cb4232117ab5945a85105fc5aec4df53426dcda8527b2b1b971691eb5d80644b9afb3765759dfc315cb382b3c133b1d9745346')
 validpgpkeys=(
   F77A64C4B5B45FF8763A278F65755979B34E1294 # Akira TAGOH <akira@tagoh.org>
   ECFFBC3A6B365E721E5BD79830757AA21971A672 # Akira TAGOH <akira@tagoh.org>
@@ -24,6 +24,13 @@ validpgpkeys=(
 # a nice page to test font matching:
 # http://zipcon.net/~swhite/docs/computers/browsers/fonttest.html
 # http://getemoji.com/
+
+prepare() {
+  cd fontconfig
+
+  # https://gitlab.freedesktop.org/fontconfig/fontconfig/-/merge_requests/565
+  git cherry-pick -n e3d7208f456a67367ff6c675e28fd826284353cf
+}
 
 build() {
   source static-compat-environment

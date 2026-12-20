@@ -11,4 +11,5 @@ cmake \
     -DCMAKE_CXX_IMPLICIT_INCLUDE_DIRECTORIES:PATH="$static_compat_prefix"/include \
     -DCMAKE_C_IMPLICIT_INCLUDE_DIRECTORIES:PATH="$static_compat_prefix"/include \
     -DBUILD_SHARED_LIBS:BOOL=OFF \
+    -DHARFBUZZ_DEPENDENCIES:STRING="\$<LINK_GROUP:RESCAN,$static_compat_prefix/lib/libharfbuzz.a;$static_compat_prefix/lib/libfreetype.a;$static_compat_prefix/lib/libbz2.a>" \
     "$@"

@@ -1,6 +1,6 @@
 pkgname=static-compat-cmake
 pkgver=1
-pkgrel=2
+pkgrel=3
 arch=('any')
 pkgdesc="CMake wrapper to use static-compat-gcc"
 depends=('cmake' 'static-compat-environment')

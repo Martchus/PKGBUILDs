@@ -34,7 +34,7 @@ pkgname=static-compat-syncthingtray
 _name=${pkgname#static-compat-}
 pkgver=2.1.10
 [[ $BUILD_BEFORE_TAGGING ]] && _pkgver=branch=master || _pkgver=tag=v$pkgver
-pkgrel=1
+pkgrel=2
 arch=('i686' 'x86_64' 'armv6h' 'armv7h' 'aarch64')
 pkgdesc='Tray application for Syncthing'
 license=(GPL-2.0-or-later)
@@ -119,8 +119,6 @@ build() {
     -DDISABLE_UNSTABLE_TESTS:BOOL=OFF \
     $additional_args \
     .
-  # fix linker flags for libharfbuzz (setting HARFBUZZ_LIBRARIES does not work)
-  sed -i -e 's|/usr/static-compat/lib/libharfbuzz.a|/usr/static-compat/lib/libharfbuzz.a /usr/static-compat/lib/libfreetype.a /usr/static-compat/lib/libbz2.a|g' build.ninja
   cmake --build . --verbose
 }
 

@@ -136,23 +136,24 @@ keep the container in case of a failure.
 If you want to cross-compile software on non-Arch distributions you can make use
 of the `android-*` and `mingw-w64-*` packages provided by this repository using
 an Arch Linux container. The container image mentioned before is also suitable
-for this purpose.
+for this purpose. You can also use the container images built by the
+[Syncthing Tray CI](https://github.com/Martchus/syncthingtray/blob/master/docs/devel.md#using-ci-images-for-local-development).
 
-To build my projects, have a look at
-[CMake presets](https://github.com/Martchus/cpp-utilities/blob/master/README.md#remarks-about-building-for-android)
-I provide for building on Android.
+Check out the following subsections for example commands to build CMake-based
+projects in a container for Windows and Android. When building for Android, also
+have a look at the
+[remarks on the c++utilities repo](https://github.com/Martchus/cpp-utilities/blob/master/README.md#remarks-about-building-for-android).
 
-Otherwise, checkout the following subsections for generic example commands to
-build CMake-based projects in a container for Windows and Android. Note that
-these commands are intended to be run without root (see section "Podman-specific
-remarks" for details). In this case files that are created from within the
-container in the build and source directories will have your normal user/group
-outside the container which is quite convenient (within the container they will
-be owned by root).
+Note that the commands in the following subsections are intended to be run
+without root (see section "Podman-specific remarks" for details). In this case,
+files that are created from within the container in the build and source
+directories, will have your normal user/group outside the container which is
+quite convenient (within the container they will be owned by root).
 
 #### Setup
-Checkout the script under `devel/container/create-devel-container-example` for
-example commands.
+Check out the script under
+[`devel/container/create-devel-container-example`](devel/container/create-devel-container-example)
+for example commands.
 
 #### Start interactive shell in container
 ```
@@ -337,7 +338,7 @@ libraries while my builds aim to build dependencies separately. So expect some
 rough edges when using my packaging.
 
 Nevertheless it makes sense to follow the official documentation. For concrete
-examples how to use this packaging with CMake, just checkout the mingw-w64
+examples how to use this packaging with CMake, just check out the mingw-w64
 variants of e.g. `syncthingtray` within this repository. The Arch Wiki also has
 a [section about mingw-w64
 packaging](https://wiki.archlinux.org/index.php/MinGW_package_guidelines).
@@ -440,7 +441,7 @@ Here are nevertheless some useful hints to run WINE manually:
 
 ### Running aarch64 binaries compiled via mingw-w64-clang-aarch64 packages
 It is possible to run aarch64 binaries on an x86_64 host using WINE and QEMU,
-checkout [the Linaro blog](https://www.linaro.org/blog/emulate-windows-on-arm)
+check out [the Linaro blog](https://www.linaro.org/blog/emulate-windows-on-arm)
 for details. They also provide a container image that is easy to use:
 
 ```

@@ -5,7 +5,7 @@
 
 pkgbase=nvidia-580xx-settings
 pkgname=('nvidia-580xx-settings' 'libxnvctrl-580xx')
-pkgver=580.196.07
+pkgver=580.196.07 # version 580.196.11 is not yet tagged, see https://github.com/NVIDIA/nvidia-settings/tags
 
 pkgrel=1
 pkgdesc='Tool for configuring the NVIDIA graphics driver (580xx)'

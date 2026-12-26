@@ -3,8 +3,8 @@
 # Contributor: Eric Bélanger <eric@archlinux.org>
 
 pkgname=nvidia-580xx-lts
-epoch=1
-pkgver=580.196.07
+epoch=1 # in consistency with official nvidia-open-lts package
+pkgver=580.196.11
 
 pkgrel=1
 pkgdesc="NVIDIA drivers for linux-lts (580xx)"

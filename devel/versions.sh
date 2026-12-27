@@ -1,8 +1,8 @@
 #!/bin/bash
 declare -A versions=(
-    [syncthingtray]=2.1.10
-    [c++utilities]=5.38.0
-    [qtutilities]=6.24.0
+    [syncthingtray]=2.1.11
+    [c++utilities]=5.39.0
+    [qtutilities]=6.25.0
     [qtforkawesome]=0.3.5
     [tagparser]=12.5.4
     [tageditor]=3.9.12

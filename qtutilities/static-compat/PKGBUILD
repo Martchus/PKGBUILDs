@@ -3,15 +3,21 @@
 # All my PKGBUILDs are managed at https://github.com/Martchus/PKGBUILDs where
 # you also find the URL of a binary repository.
 
+# enable utilities for Qt Quick
+_enable_quick_gui=${QTUTILITIES_ENABLE_QUICK_GUI_STATIC_COMPAT:-1}
+
+[[ $_enable_quick_gui == 0 ]] && _enable_quick_gui=
+
 _reponame=qtutilities
 pkgname=static-compat-qtutilities
 _name=${pkgname#static-compat-}
-pkgver=6.24.0
+pkgver=6.25.0
 pkgrel=1
 arch=('i686' 'x86_64' 'armv6h' 'armv7h' 'aarch64')
 pkgdesc='Common Qt related C++ classes and routines used by my applications such as dialogs, widgets and models'
 license=(GPL-2.0-or-later)
 depends=('static-compat-c++utilities' 'static-compat-qt6-base' 'static-compat-libx11' 'static-compat-openssl')
+[[ $_enable_quick_gui ]] && depends+=('static-compat-qt6-declarative')
 makedepends=('static-compat-cmake' 'ninja' 'static-compat-qt6-tools' 'clang')
 optdepends=("$_name-doc: API documentation")
 url="https://github.com/Martchus/${_reponame}"
@@ -27,8 +33,15 @@ build() {
   export PATH=$PWD:$PATH
   printf '#!/usr/bin/bash\nexec /usr/bin/pkg-config --static "$@"\n' > pkg-config
   chmod +x pkg-config
+
+  local additional_args=
+  [[ $_enable_quick_gui ]] && \
+    additional_args+=' -DQUICK_GUI:BOOL=ON -DQUICK_GUI_CONTROLS_STYLE:STRING=Fusion -DQUICK_GUI_WIDGETS_DIALOGS:BOOL=ON' || \
+    additional_args+=' -DQUICK_GUI:BOOL=OFF'
+
   cd "$srcdir/${PROJECT_DIR_NAME:-$_reponame-$pkgver}"
   static-compat-cmake -G Ninja \
+    $ccache_args \
     -DQT_PACKAGE_PREFIX:STRING='Qt6' \
     -DBUILTIN_TRANSLATIONS:BOOL=ON \
     -DSVG_SUPPORT:BOOL=OFF \
@@ -36,8 +49,9 @@ build() {
     -DGLIB2_USE_PKG_CONFIG:BOOL=ON \
     -DWAYLAND_USE_PKG_CONFIG:BOOL=ON \
     -DSETUP_TOOLS:BOOL=ON \
+    $additional_args \
     .
-  ninja
+  cmake --build . --verbose
 }
 
 check() {
@@ -57,5 +71,5 @@ check() {
 package() {
   source static-compat-environment
   cd "$srcdir/${PROJECT_DIR_NAME:-$_reponame-$pkgver}"
-  DESTDIR="${pkgdir}" ninja install
+  DESTDIR="${pkgdir}" cmake --install .
 }

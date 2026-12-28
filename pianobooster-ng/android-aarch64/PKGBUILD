@@ -25,6 +25,7 @@ depends=(
   "android-$_arch-qt6-declarative"
   "android-$_arch-qt6-5compat"
   "android-$_arch-pugixml"
+  "android-$_arch-rtmidi"
   "android-$_arch-freetype2"
   "android-$_arch-harfbuzz"
   "android-$_arch-zlib"

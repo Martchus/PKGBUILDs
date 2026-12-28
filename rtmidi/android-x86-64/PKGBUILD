@@ -1,0 +1,83 @@
+_arch=x86-64
+_pkgname=rtmidi
+pkgname=android-$_arch-$_pkgname
+pkgver=6.1.0
+pkgrel=1
+pkgdesc="A set of C++ classes that provides a common API for realtime MIDI input/output (Android, $_arch)"
+arch=('any')
+url="https://github.com/thestk/rtmidi"
+license=(LicenseRef-RtMidi)
+depends=()
+makedepends=('android-cmake' 'android-ndk' 'android-sdk-build-tools' 'android-platform' 'java-environment-openjdk=21')
+options=(!strip !buildflags !libtool staticlibs !emptydirs)
+source=($url/archive/$pkgver/$_pkgname-$pkgver.tar.gz)
+b2sums=('b3df3d0cb0d889b9cddace5460e69629e86e5222cc204e2632ba7a51559f4f691d3bbc1da259c6bf9c09a6a2f53b0c7c4d0c48155b85e7f3f30b2d1702877834')
+
+build() {
+  export ANDROID_MINIMUM_PLATFORM=29
+  source android-env ${_arch}
+  local cmake_options=(
+    -B build
+    -S $_pkgname-$pkgver
+    -W no-dev
+    -D CMAKE_FIND_ROOT_PATH="${ANDROID_PREFIX}"
+    -D BUILD_SHARED_LIBS=ON
+    -D RTMIDI_BUILD_TESTING=OFF
+    -D RTMIDI_API_JACK=OFF
+    -D RTMIDI_API_AMIDI=ON
+  )
+  android-$_arch-cmake "${cmake_options[@]}"
+  cmake --build build
+
+  local cmake_options=(
+    -B build-static
+    -S $_pkgname-$pkgver
+    -W no-dev
+    -D CMAKE_FIND_ROOT_PATH="${ANDROID_PREFIX}"
+    -D BUILD_SHARED_LIBS=OFF
+    -D RTMIDI_BUILD_TESTING=OFF
+    -D RTMIDI_API_JACK=OFF
+    -D RTMIDI_API_AMIDI=ON
+  )
+  android-$_arch-cmake "${cmake_options[@]}"
+  cmake --build build-static
+
+  # compile Java classes and package into JAR
+  if [[ ! -f "${ANDROID_SDK_JAR}" ]]; then
+    echo "ERROR: ANDROID_SDK_JAR (${ANDROID_SDK_JAR}) not found. android-platform must be installed." >&2
+    return 1
+  fi
+  mkdir -p build-java
+  javac -source 8 -target 8 -cp "${ANDROID_SDK_JAR}" -d build-java \
+    "$_pkgname-$pkgver/contrib/java/MidiDeviceOpenedListener.java" \
+    "$_pkgname-$pkgver/contrib/java/RtMidiUsbPermission.java"
+  jar cf build-java/rtmidi.jar -C build-java com
+}
+
+package() {
+  source android-env ${_arch}
+  DESTDIR="$pkgdir" cmake --install build
+  DESTDIR="$pkgdir" cmake --install build-static
+
+  # install JAR for androiddeployqt
+  install -Dm644 build-java/rtmidi.jar "${pkgdir}/${ANDROID_PREFIX}/jar/rtmidi.jar"
+
+  # install android dependencies XML so androiddeployqt automatically bundles rtmidi.jar
+  install -d "${pkgdir}/${ANDROID_PREFIX}/lib"
+  cat << 'EOF' > "${pkgdir}/${ANDROID_PREFIX}/lib/rtmidi-android-dependencies.xml"
+<rules>
+  <dependencies>
+    <lib name="rtmidi">
+      <depends>
+        <jar bundling="1" file="jar/rtmidi.jar"/>
+      </depends>
+    </lib>
+  </dependencies>
+</rules>
+EOF
+
+  install -Dm644 $_pkgname-$pkgver/LICENSE "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
+  rm -rf "${pkgdir}/${ANDROID_PREFIX_SHARE}"
+  ${ANDROID_STRIP} -g --strip-unneeded "${pkgdir}/${ANDROID_PREFIX_LIB}"/*.so
+  ${ANDROID_STRIP} -g "${pkgdir}/${ANDROID_PREFIX_LIB}"/*.a
+}

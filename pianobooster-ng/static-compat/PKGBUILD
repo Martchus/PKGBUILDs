@@ -1,0 +1,95 @@
+# Maintainer: Martchus <martchus@gmx.net>
+
+# All my PKGBUILDs are managed at https://github.com/Martchus/PKGBUILDs where
+# you also find the URL of a binary repository.
+
+_reponame=pianobooster-ng
+pkgname=static-compat-$_reponame
+pkgver=0.0.1
+[[ $BUILD_BEFORE_TAGGING ]] && _pkgver=branch=master || _pkgver=tag=v$pkgver
+pkgrel=1
+arch=('x86_64')
+pkgdesc='A rewrite of PianoBooster based on MuseScore'
+license=('GPL-3.0-or-later')
+depends=(
+    'static-compat-c++utilities'
+    'static-compat-qtutilities'
+    'static-compat-qt6-base'
+    'static-compat-qt6-declarative'
+    'static-compat-qt6-5compat'
+    'static-compat-qt6-svg'
+    'static-compat-pugixml'
+    'static-compat-alsa-lib'
+    'static-compat-libx11'
+    'static-compat-freetype2'
+    'static-compat-harfbuzz'
+    'static-compat-zlib'
+)
+makedepends=(
+    'static-compat-cmake'
+    'ninja'
+    'static-compat-qt6-tools'
+    'static-compat-qt6-translations'
+    'qtutilities-git'
+    'breeze-icons'
+    'clang'
+    'git'
+)
+url="https://github.com/Martchus/${_reponame}"
+_github_url=git+https://github.com/Martchus
+_git_url=${MARTCHUS_GIT_URL_PREFIX:-$_github_url}
+source=(
+    "$_reponame::$_git_url/${_reponame}#$_pkgver"
+    "MuseScore::$_git_url/MuseScore"
+    "muse::$_git_url/muse_framework"
+)
+sha256sums=('SKIP'
+            'SKIP'
+            'SKIP')
+
+prepare() {
+    cd "$srcdir/$_reponame"
+    git submodule init
+    git config submodule.MuseScore.url "$srcdir/MuseScore"
+    git -c protocol.file.allow=always submodule update
+    cd MuseScore
+    git submodule init
+    git config submodule.muse_framework.url "$srcdir/muse"
+    git -c protocol.file.allow=always submodule update
+}
+
+build() {
+    check_buildoption ccache y && ccache_args='
+        -DCMAKE_C_COMPILER_LAUNCHER=ccache
+        -DCMAKE_CXX_COMPILER_LAUNCHER=ccache'
+    export CXXFLAGS+=' -static-libgcc -static-libstdc++'
+    export LDFLAGS+=' -static-libgcc -static-libstdc++'
+    source static-compat-environment
+    export PATH=$PWD:$PATH
+    printf '#!/usr/bin/bash\nexec /usr/bin/pkg-config --static "$@"\n' > pkg-config
+    chmod +x pkg-config
+
+    cd "$srcdir/$_reponame"
+    echo "git rev: $(git rev-list --count HEAD).$(git rev-parse --short HEAD)"
+
+    static-compat-cmake -G Ninja \
+        $ccache_args \
+        -DCMAKE_SKIP_INSTALL_RPATH=ON \
+        -DAPPEND_GIT_REVISION:BOOL=OFF \
+        -DCMAKE_BUILD_TYPE=Release \
+        -DQT_PACKAGE_PREFIX=Qt6 \
+        -DCONFIGURATION_NAME:STRING=static-compat \
+        -DCONFIGURATION_PACKAGE_SUFFIX:STRING= \
+        -DCONFIGURATION_TARGET_SUFFIX:STRING= \
+        -DICONTOOL_PATH:FILEPATH="/usr/lib/qtutilities-git/icontool" \
+        -DBUILTIN_ICON_THEMES:STRING='breeze;breeze-dark' \
+        -DBUILTIN_ICON_THEMES_ERROR_ON_MISSING_ICON:BOOL=ON \
+        -B build
+    cmake --build build
+}
+
+package() {
+    source static-compat-environment
+    cd "$srcdir/$_reponame"
+    DESTDIR="$pkgdir" cmake --install build
+}

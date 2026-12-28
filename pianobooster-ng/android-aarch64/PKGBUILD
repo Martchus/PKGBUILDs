@@ -1,0 +1,110 @@
+# Maintainer: Martchus <martchus@gmx.net>
+
+# All my PKGBUILDs are managed at https://github.com/Martchus/PKGBUILDs where
+# you also find the URL of a binary repository.
+
+_arch=aarch64
+_reponame=pianobooster-ng
+pkgname=android-$_arch-$_reponame
+pkgver=0.0.1
+if [[ $BUILD_BEFORE_TAGGING ]]; then
+  _pkgver_pb=branch=master
+  _pkgver_cpputilities=branch=master
+  _pkgver_qtutilities=branch=master
+else
+  _pkgver_pb=tag=v$pkgver
+  _pkgver_cpputilities=tag=v5.37.0
+  _pkgver_qtutilities=tag=v6.23.0
+fi
+pkgrel=1
+arch=('any')
+pkgdesc="A rewrite of PianoBooster based on MuseScore (Android, $_arch)"
+license=(GPL-3.0-or-later)
+depends=(
+  "android-$_arch-qt6-svg"
+  "android-$_arch-qt6-declarative"
+  "android-$_arch-qt6-5compat"
+  "android-$_arch-pugixml"
+  "android-$_arch-freetype2"
+  "android-$_arch-harfbuzz"
+  "android-$_arch-zlib"
+  'android-platform'
+)
+makedepends=(
+  'android-cmake'
+  'android-ndk'
+  'ninja'
+  'git'
+  'clang'
+  'qt6-tools'
+  'qt6-declarative'
+  "android-$_arch-qt6-tools"
+  'qtutilities-git'
+  'breeze-icons'
+)
+url="https://github.com/Martchus/${_reponame}"
+_github_url=git+https://github.com/Martchus
+_git_url=${MARTCHUS_GIT_URL_PREFIX:-$_github_url}
+source=(
+  "c++utilities::$_git_url/cpp-utilities#$_pkgver_cpputilities"
+  "qtutilities::$_git_url/qtutilities#$_pkgver_qtutilities"
+  "pianobooster-ng::$_git_url/${_reponame}#$_pkgver_pb"
+  "MuseScore::$_git_url/MuseScore"
+  "muse::$_git_url/muse_framework"
+  "subdirs::$_git_url/subdirs"
+  "keystore::keystore"
+)
+sha256sums=(
+  'SKIP'
+  'SKIP'
+  'SKIP'
+  'SKIP'
+  'SKIP'
+  'SKIP'
+  'SKIP'
+)
+options=(!buildflags staticlibs !strip !emptydirs)
+
+prepare() {
+  cd "$srcdir/$_reponame"
+  git submodule init
+  git config submodule.MuseScore.url "$srcdir/MuseScore"
+  git -c protocol.file.allow=always submodule update
+  cd MuseScore
+  git submodule init
+  git config submodule.muse_framework.url "$srcdir/muse"
+  git -c protocol.file.allow=always submodule update
+}
+
+build() {
+  source android-env $_arch
+  export BUILD_DIR=$srcdir/build
+
+  # set keystore variable and make sanity check of keystore/env
+  export QT_ANDROID_KEYSTORE_PATH=$srcdir/keystore
+  keytool -list \
+    -keystore "$QT_ANDROID_KEYSTORE_PATH" \
+    -alias "$QT_ANDROID_KEYSTORE_ALIAS" \
+    -storepass "$QT_ANDROID_KEYSTORE_STORE_PASS"
+
+  cd subdirs/$_reponame
+  cmake --preset arch-android \
+    -DQT_NO_PACKAGE_VERSION_CHECK:BOOL=TRUE \
+    -DAPPEND_GIT_REVISION:BOOL=OFF \
+    -DICONTOOL_PATH:FILEPATH="/usr/lib/qtutilities-git/icontool" \
+    -DBUILTIN_ICON_THEMES:STRING='breeze;breeze-dark' \
+    -DBUILTIN_ICON_THEMES_ERROR_ON_MISSING_ICON:BOOL=ON
+  cmake --build --preset arch-android
+}
+
+package() {
+  source android-env $_arch
+  export BUILD_DIR=$srcdir/build
+  local apk_dir=$pkgdir/$ANDROID_PREFIX/apk
+  DESTDIR=$pkgdir cmake --install "$BUILD_DIR/$_reponame"/arch-android-*
+  mkdir -p "$apk_dir"
+  find "$BUILD_DIR" -iname '*-signed.apk' -exec cp -v --target-directory="$apk_dir" {} \+
+  find "$pkgdir" -name 'lib*.so' -type f -exec "$ANDROID_STRIP" --strip-unneeded {} \;
+  find "$pkgdir" -name 'lib*.a' -type f -exec "$ANDROID_STRIP" -g {} \;
+  mv -v "$apk_dir"/*.apk "$apk_dir/$_reponame.apk"
+}

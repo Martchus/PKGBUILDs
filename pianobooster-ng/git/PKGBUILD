@@ -1,0 +1,109 @@
+# Maintainer: Martchus <martchus@gmx.net>
+
+# All my PKGBUILDs are managed at https://github.com/Martchus/PKGBUILDs where
+# you also find the URL of a binary repository.
+
+_reponame=pianobooster-ng
+pkgname=pianobooster-ng-git
+pkgver=1.a2b3c4d
+pkgrel=1
+pkgdesc='A rewrite of PianoBooster based on MuseScore'
+arch=('x86_64')
+url="https://github.com/Martchus/${_reponame}"
+license=('GPL-3.0-or-later')
+depends=(
+    'glibc'
+    'libgcc'
+    'libstdc++'
+    'libx11'
+    'pugixml'
+    'qt6-base'
+    'qt6-declarative'
+    'qt6-5compat'
+    'qt6-svg'
+    'hicolor-icon-theme'
+)
+provides=('pianobooster-ng')
+conflicts=('pianobooster-ng')
+makedepends=(
+    'c++utilities-git'
+    'qtutilities-git'
+    'qt6-tools'
+    'qt6-declarative'
+    'qt6-5compat'
+    'qt6-svg'
+    'alsa-lib'
+    'libx11'
+    'pugixml'
+    'freetype2'
+    'harfbuzz'
+    'zlib'
+    'cmake'
+    'ninja'
+    'git'
+)
+_github_url=git+https://github.com/Martchus
+_git_url=${MARTCHUS_GIT_URL_PREFIX:-$_github_url}
+source=(
+    "$_reponame::${MARTCHUS_GIT_URL_PREFIX:-git+https://github.com/Martchus}/${_reponame}.git"
+    "MuseScore::$_git_url/MuseScore"
+    "muse::$_git_url/muse_framework"
+)
+sha256sums=('SKIP'
+            'SKIP'
+            'SKIP')
+
+pkgver() {
+    echo "$(git -C "${_reponame}" rev-list --count HEAD).$(git -C "${_reponame}" rev-parse --short HEAD)"
+}
+
+prepare() {
+    cd "$srcdir/$_reponame"
+    git submodule init
+    git config submodule.MuseScore.url "$srcdir/MuseScore"
+    git -c protocol.file.allow=always submodule update
+    cd MuseScore
+    git submodule init
+    git config submodule.muse_framework.url "$srcdir/muse"
+    git -c protocol.file.allow=always submodule update
+}
+
+build() {
+    local cmake_options=(
+        -B build
+        -S "${PROJECT_DIR_NAME:-$_reponame}"
+        -G Ninja
+        -D CMAKE_BUILD_TYPE=Release
+        -D CMAKE_INSTALL_PREFIX=/usr
+        -D CONFIGURATION_NAME:STRING='git'
+        -D CONFIGURATION_PACKAGE_SUFFIX:STRING='-git'
+        -D CONFIGURATION_TARGET_SUFFIX:STRING='git'
+        -D QT_PACKAGE_PREFIX=Qt6
+    )
+    cmake "${cmake_options[@]}"
+    cmake --build build
+}
+
+check() {
+    local ctest_flags=(
+        --test-dir build
+        --output-on-failure
+        --parallel $(nproc)
+    )
+    ctest "${ctest_flags[@]}"
+}
+
+package() {
+    depends+=(
+        'libc++utilities-git.so'
+        'libqtutilities-git.so'
+        'libasound.so'
+        'libfreetype.so'
+        'libharfbuzz.so'
+        'libz.so'
+        'libGLX.so'
+        'libOpenGL.so'
+    )
+
+    DESTDIR="${pkgdir}" cmake --install build
+}

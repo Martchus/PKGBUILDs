@@ -1,0 +1,31 @@
+_pkgname=pugixml
+pkgname=static-compat-$_pkgname
+pkgver=1.16
+pkgrel=1
+pkgdesc="Light-weight, simple and fast XML parser for C++ with XPath support"
+arch=(x86_64)
+url="https://pugixml.org"
+license=(MIT)
+depends=()
+makedepends=(static-compat-cmake)
+source=(https://github.com/zeux/pugixml/releases/download/v$pkgver/$_pkgname-$pkgver.tar.gz)
+b2sums=('9333a6f739684251271a990c0d563de8dedd96b4577afa85febb1fa42d690e39ad580193bb53511efa3ffe89a8f19d8c820192a1c52e78f722000b2055ca1358')
+
+build() {
+  source static-compat-environment
+  local cmake_options=(
+    -B build
+    -S $_pkgname-$pkgver
+    -W no-dev
+    -DCMAKE_BUILD_TYPE=None
+    -DBUILD_SHARED_LIBS=OFF
+  )
+  static-compat-cmake "${cmake_options[@]}"
+  cmake --build build
+}
+
+package() {
+  source static-compat-environment
+  DESTDIR="$pkgdir" cmake --install build
+  install -vDm 644 $_pkgname-$pkgver/LICENSE.md -t "$pkgdir"/usr/share/licenses/$pkgname/
+}

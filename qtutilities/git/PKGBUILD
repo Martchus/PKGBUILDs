@@ -20,6 +20,7 @@ depends=(
     'libx11'
     'openssl' # required by translator utility
     'qt6-base'
+    'qt6-declarative'
 )
 makedepends=(
     'cargo'

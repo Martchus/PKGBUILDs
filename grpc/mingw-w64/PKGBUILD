@@ -1,7 +1,7 @@
 pkgname=mingw-w64-grpc
 _pkgname=grpc
-_protobuf_ver=36.2
-pkgver=1.86.0
+_protobuf_ver=37.1
+pkgver=1.86.1
 pkgrel=1
 pkgdesc="High performance, open source, general RPC framework that puts mobile and HTTP/2 first (mingw-w64)"
 arch=('any')
@@ -18,10 +18,10 @@ source=(
     0001-Fix-building-shared-libraries-with-clang.patch
     0002-Fix-building-Python-module.patch
     0003-Fix-building-shared-libraries-for-mingw-w64.patch)
-sha256sums=('2abb6cef23de9cb9a46f03fd7e5b344c1ab509ecf9e511a8cb141b44f4f06243'
+sha256sums=('5ba8c574134f948d81ff984637d9f4e088201ab1cf7841b311b761cbd5280358'
             'SKIP'
             'SKIP'
-            '7e7eaf580ec77f1a392ff1ab1013c13d3b04a6716f002f697f67f3c1113f0530'
+            '8925a1372fbf57fdacf5968eb957f8f0812b25bbe4a683021cee06ce1073fad7'
             'b9ebd6817b8d8ea93a2f625dbcef06aef4733e6cb7bce48786fb19b97666a27c'
             '2f5b330bc0e8695341ab17063ba790c764c59228b32550aef71dbe6ca8feb055'
             '0557422362a5982011eba43e5dbbc9d2f97ee81c47bfdb549b2bd2fa8ab06d86')

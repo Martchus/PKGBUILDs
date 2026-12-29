@@ -2,9 +2,9 @@ _android_arch=aarch64
 
 _pkgname=grpc
 pkgname=android-${_android_arch}-${_pkgname}
-_protobuf_ver=36.2
+_protobuf_ver=37.1
 _opencensus_proto_ver=0.4.1
-pkgver=1.86.0
+pkgver=1.86.1
 pkgrel=1
 arch=('any')
 pkgdesc="High performance, open source, general RPC framework that puts mobile and HTTP/2 first (Android ${_android_arch})"
@@ -32,10 +32,10 @@ source=(
     "${_pkgname}-grpc-proto::git+https://github.com/grpc/grpc-proto.git"
     "${_pkgname}-googletest::git+https://github.com/google/googletest.git"
     "https://github.com/protocolbuffers/protobuf/archive/v${_protobuf_ver}/protobuf-${_protobuf_ver}.tar.gz")
-sha256sums=('2abb6cef23de9cb9a46f03fd7e5b344c1ab509ecf9e511a8cb141b44f4f06243'
+sha256sums=('5ba8c574134f948d81ff984637d9f4e088201ab1cf7841b311b761cbd5280358'
             'SKIP'
             'SKIP'
-            '7e7eaf580ec77f1a392ff1ab1013c13d3b04a6716f002f697f67f3c1113f0530')
+            '8925a1372fbf57fdacf5968eb957f8f0812b25bbe4a683021cee06ce1073fad7')
 
 prepare() {
   cd ${_pkgname}

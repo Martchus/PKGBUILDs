@@ -11,7 +11,7 @@
 _android_arch=x86-64
 
 pkgname=android-${_android_arch}-protobuf
-pkgver=36.2
+pkgver=37.1
 pkgrel=1
 arch=('any')
 pkgdesc="Protocol Buffers - Google's data interchange format (Android ${_android_arch})"
@@ -22,7 +22,7 @@ depends=("android-${_android_arch}-zlib" "android-${_android_arch}-abseil-cpp")
 makedepends=('android-cmake')
 options=(!strip !buildflags staticlibs !emptydirs)
 source=("https://github.com/protocolbuffers/protobuf/archive/v${pkgver}/protobuf-${pkgver}.tar.gz")
-sha256sums=('3d9642a662d10e68ebae5e53f14dcce5105684212d5078f8e0d47d1ab3ae6b64')
+sha256sums=('860ce50b453364b758cec7edd13d9adbb999e00eca5a535bc5bbe5c0d2e7cb61')
 
 prepare() {
   cd "${srcdir}/protobuf-${pkgver}"

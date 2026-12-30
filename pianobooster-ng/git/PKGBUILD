@@ -97,6 +97,7 @@ package() {
     depends+=(
         'libc++utilities-git.so'
         'libqtutilities-git.so'
+        'libqtquickutilities-git.so'
         'libasound.so'
         'libfreetype.so'
         'libharfbuzz.so'

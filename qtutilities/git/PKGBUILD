@@ -37,6 +37,7 @@ optdepends=(
 )
 provides=(
     'libqtutilities-git.so'
+    'libqtquickutilities-git.so'
 )
 source=("${_reponame}::${MARTCHUS_GIT_URL_PREFIX:-git+https://github.com/Martchus}/${_reponame}.git")
 sha256sums=('SKIP')

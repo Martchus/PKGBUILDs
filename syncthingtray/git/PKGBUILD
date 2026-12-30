@@ -6,8 +6,8 @@
 _reponame=syncthingtray
 pkgname=syncthingtray-git
 _name=${pkgname%-git}
-pkgver=3672.a2576bb4
-pkgrel=1
+pkgver=3911.01ae1892
+pkgrel=2
 pkgdesc='Tray application for Syncthing'
 arch=('x86_64')
 url="https://github.com/Martchus/${_reponame}"
@@ -102,6 +102,7 @@ check() {
 package() {
     depends+=(
         'libqtutilities-git.so'
+        'libqtquickutilities-git.so'
         'libqtforkawesome-git.so'
         'libc++utilities-git.so'
         'libboost_filesystem.so'

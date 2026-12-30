@@ -36,11 +36,14 @@ makedepends=(
     'pugixml'
     'freetype2'
     'harfbuzz'
+    'utf8cpp'
     'zlib'
     'cmake'
     'ninja'
     'git'
+    'mold'
 )
+options=(!debug)
 _github_url=git+https://github.com/Martchus
 _git_url=${MARTCHUS_GIT_URL_PREFIX:-$_github_url}
 source=(
@@ -48,7 +51,7 @@ source=(
     "MuseScore::$_git_url/MuseScore"
     "muse::$_git_url/muse_framework"
 )
-sha256sums=('SKIP'
+sha256sums=('TODO'
             'SKIP'
             'SKIP')
 
@@ -70,9 +73,77 @@ build() {
         -G Ninja
         -D CMAKE_BUILD_TYPE=Release
         -D CMAKE_INSTALL_PREFIX=/usr
+        -D CMAKE_LINKER_TYPE=MOLD
         -D QT_PACKAGE_PREFIX=Qt6
+        -D QUICK_GUI_CONTROLS_STYLE=dynamic
     )
-    cmake "${cmake_options[@]}"
+    local muse_options=(
+        -D MUSE_MODULE_AUDIO_EXPORT=OFF
+        -D MUSE_MODULE_NETWORK=OFF
+        -D MUSE_MODULE_NETWORK_API=OFF
+        -D MUSE_MODULE_NETWORK_QML=OFF
+        -D MUSE_MODULE_NETWORK_TESTS=OFF
+        -D MUSE_MODULE_CLOUD=OFF
+        -D MUSE_MODULE_CLOUD_API=OFF
+        -D MUSE_MODULE_CLOUD_MUSESCORECOM=OFF
+        -D MUSE_MODULE_CLOUD_QML=OFF
+        -D MUSE_MODULE_CLOUD_TESTS=OFF
+        -D MUE_BUILD_PROJECT_QML=OFF
+        -D MUE_BUILD_PROJECT_TESTS=OFF
+        -D MUE_BUILD_APPSHELL_MODULE=OFF
+        -D MUE_BUILD_APPSHELL_QML=OFF
+        -D MUE_BUILD_APP=OFF
+        -D MUE_BUILD_IMPEXP_MNX_MODULE=OFF
+        -D MUE_BUILD_IMPEXP_AUDIOEXPORT_MODULE=OFF
+        -D MUE_DEPENDENCY_MANIFEST=OFF
+    )
+    local disable_muse_tests=(
+        -D MUE_BUILD_BRAILLE_TESTS:BOOL=OFF
+        -D MUE_BUILD_CONVERTER_TESTS:BOOL=OFF
+        -D MUE_BUILD_ENGRAVING_TESTS:BOOL=OFF
+        -D MUE_BUILD_IMPORTEXPORT_TESTS:BOOL=OFF
+        -D MUE_BUILD_INSTRUMENTSSCENE_TESTS:BOOL=OFF
+        -D MUE_BUILD_MUSESOUNDS_TESTS:BOOL=OFF
+        -D MUE_BUILD_NOTATIONSCENE_TESTS:BOOL=OFF
+        -D MUE_BUILD_NOTATION_TESTS:BOOL=OFF
+        -D MUE_BUILD_PLAYBACK_TESTS:BOOL=OFF
+        -D MUE_BUILD_PROJECT_TESTS:BOOL=OFF
+        -D MUSE_ENABLE_UNIT_TESTS:BOOL=OFF
+        -D MUSE_ENABLE_UNIT_TESTS_CODE_COVERAGE:BOOL=OFF
+        -D MUSE_MODULE_ACCESSIBILITY_TESTS:BOOL=OFF
+        -D MUSE_MODULE_ACTIONS_TESTS:BOOL=OFF
+        -D MUSE_MODULE_AUDIOPLUGINS_TESTS:BOOL=OFF
+        -D MUSE_MODULE_AUDIO_TESTS:BOOL=OFF
+        -D MUSE_MODULE_AUTOMATION_TESTS:BOOL=OFF
+        -D MUSE_MODULE_CLOUD_TESTS:BOOL=OFF
+        -D MUSE_MODULE_DIAGNOSTICS_TESTS:BOOL=OFF
+        -D MUSE_MODULE_DOCKWINDOW_TESTS:BOOL=OFF
+        -D MUSE_MODULE_DRAW_TESTS:BOOL=OFF
+        -D MUSE_MODULE_EXTENSIONS_TESTS:BOOL=OFF
+        -D MUSE_MODULE_GLOBAL_TESTS:BOOL=OFF
+        -D MUSE_MODULE_INTERACTIVE_TESTS:BOOL=OFF
+        -D MUSE_MODULE_LANGUAGES_TESTS:BOOL=OFF
+        -D MUSE_MODULE_LEARN_TESTS:BOOL=OFF
+        -D MUSE_MODULE_MEDIA_TESTS:BOOL=OFF
+        -D MUSE_MODULE_MIDIREMOTE_TESTS:BOOL=OFF
+        -D MUSE_MODULE_MIDI_TESTS:BOOL=OFF
+        -D MUSE_MODULE_MPE_TESTS:BOOL=OFF
+        -D MUSE_MODULE_MULTIWINDOWS_TESTS:BOOL=OFF
+        -D MUSE_MODULE_MUSESAMPLER_TESTS:BOOL=OFF
+        -D MUSE_MODULE_NETWORK_TESTS:BOOL=OFF
+        -D MUSE_MODULE_RCOMMAND_TESTS:BOOL=OFF
+        -D MUSE_MODULE_RCONTROL_TESTS:BOOL=OFF
+        -D MUSE_MODULE_SHORTCUTS_TESTS:BOOL=OFF
+        -D MUSE_MODULE_TESTFLOW_TESTS:BOOL=OFF
+        -D MUSE_MODULE_TOAST_TESTS:BOOL=OFF
+        -D MUSE_MODULE_TOURS_TESTS:BOOL=OFF
+        -D MUSE_MODULE_UI_TESTS:BOOL=OFF
+        -D MUSE_MODULE_UPDATE_TESTS:BOOL=OFF
+        -D MUSE_MODULE_VST_TESTS:BOOL=OFF
+        -D MUSE_MODULE_WORKSPACE_TESTS:BOOL=OFF
+    )
+    [[ $SKIP_MUSE_TESTS == 1 ]] && muse_options+=("${disable_muse_tests[@]}")
+    cmake "${cmake_options[@]}" "${muse_options[@]}"
     cmake --build build
 }
 
@@ -82,6 +153,7 @@ check() {
         --output-on-failure
         --parallel $(nproc)
     )
+    export QT_QPA_PLATFORM=offscreen QT_QPA_PLATFORMTHEME=
     ctest "${ctest_flags[@]}"
 }
 
@@ -91,12 +163,8 @@ package() {
         'libqtutilities.so'
         'libqtquickutilities.so'
         'libasound.so'
-        'libfreetype.so'
-        'libharfbuzz.so'
         'libz.so'
-        'libGLX.so'
-        'libOpenGL.so'
     )
 
-    DESTDIR="${pkgdir}" cmake --install build
+    DESTDIR="${pkgdir}" cmake -P build/app/cmake_install.cmake
 }

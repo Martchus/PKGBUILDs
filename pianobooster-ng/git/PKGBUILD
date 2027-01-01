@@ -5,7 +5,7 @@
 
 _reponame=pianobooster-ng
 pkgname=pianobooster-ng-git
-pkgver=1.a2b3c4d
+pkgver=117.dbb642f
 pkgrel=1
 pkgdesc='A rewrite of PianoBooster based on MuseScore'
 arch=('x86_64')
